@@ -1,0 +1,10 @@
+{
+  "name": "Raku AoC",
+  "image": "rakudo-star:latest",
+  "runArgs": ["--security-opt", "label=disable"],
+  "customizations": {
+    "vscode": {
+      "extensions": ["bscan.raku-navigator"]
+    }
+  }
+}
