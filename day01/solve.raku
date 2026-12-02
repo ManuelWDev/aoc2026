@@ -1,4 +1,6 @@
 use v6.d;
+use lib '../lib';
+use AoC;
 
 sub parse(Str $input) {
     $input.lines
@@ -15,11 +17,6 @@ sub part2(@data) {
 sub MAIN(Str $file = $*PROGRAM.sibling('input.txt').Str) {
     my @data = parse($file.IO.slurp);
 
-    my $t1 = now;
-    say "Part 1: ", part1(@data);
-    note "Part 1 took {(now - $t1).fmt('%.3f')}s";
-    
-    my $t2 = now;
-    say "Part 2: ", part2(@data);
-    note "Part 2 took {(now - $t2).fmt('%.3f')}s";
+    timed('Part 1', { part1(@data) });
+    timed('Part 2', { part2(@data) }); 
 }
